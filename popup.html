@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InvoiceCloud BIF Generator</title>
+    <link rel="stylesheet" href="css/material-design.css">
+    <link rel="stylesheet" href="css/popup.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+</head>
+<body>
+    <div class="extension-container">
+        <!-- Sticky Header Section -->
+        <div class="sticky-header-section">
+            <!-- Header -->
+            <header class="app-header">
+                <div class="header-content">
+                    <div class="logo-section">
+                        <img src="icons/icon48.png" alt="Logo" class="header-logo">
+                        <div class="header-text">
+                            <h1>InvoiceCloud BIF Generator</h1>
+                            <p>
+                                Generate and upload invoice files<br>
+                                v1.3.0 • <i>Created by jw</i>
+                            </p>
+                        </div>
+                    </div>
+                    <div class="status-indicator" id="statusIndicator">
+                        <span class="material-icons">info</span>
+                        <span id="statusText">No biller validated</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Tab Navigation -->
+            <nav class="tab-navigation">
+                <button class="tab-button active" data-tab="config">
+                    <span class="material-icons">settings</span>
+                    Config
+                </button>
+                <button class="tab-button" data-tab="details">
+                    <span class="material-icons">tune</span>
+                    Details
+                </button>
+                <button class="tab-button" data-tab="preview">
+                    <span class="material-icons">list</span>
+                    Invoices
+                </button>
+                <button class="tab-button" data-tab="generate">
+                    <span class="material-icons">bolt</span>
+                    Generate
+                </button>
+                <button class="tab-button" data-tab="upload">
+                    <span class="material-icons">cloud_upload</span>
+                    Upload
+                </button>
+            </nav>
+        </div>
+
+        <!-- Tab Content -->
+        <main class="tab-content-container">
+            <!-- Configuration Tab -->
+            <div class="tab-content active" id="configTab">
+                <div class="material-card">
+                    <h2>
+                        <span class="material-icons">settings</span>
+                        Biller Configuration
+                    </h2>
+                    
+                    <div class="form-group">
+                        <label for="billerGuid">BillerGUID:</label>
+                        <div class="input-with-action">
+                            <input type="text" id="billerGuid" class="material-input" 
+                                   placeholder="Select or enter BillerGUID...">
+                            <button id="clearGuidBtn" class="material-button secondary small" style="display: none;">
+                                <span class="material-icons">clear</span>
+                            </button>
+                        </div>
+                        <div class="crm-integration">
+                            <button id="extractFromCrmBtn" class="material-button secondary">
+                                <span class="material-icons">auto_awesome</span>
+                                Grab from CRM
+                            </button>
+                            <div class="help-text">
+                                <span class="material-icons">info</span>
+                                Open an InvoiceCloud CRM page with a test/demo biller selected, then click this button
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="apiKey">API Key (optional):</label>
+                        <div class="input-with-action">
+                            <input type="password" id="apiKey" class="material-input" placeholder="Enter API key...">
+                            <button id="validateBtn" class="material-button secondary">Validate</button>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="fileReference">File Reference:</label>
+                        <input type="text" id="fileReference" class="material-input" placeholder="Optional file reference...">
+                    </div>
+                </div>
+
+                <div class="material-card">
+                    <h2>
+                        <span class="material-icons">description</span>
+                        Invoice Configuration
+                    </h2>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="invoicePrefix">Invoice Number Prefix (optional):</label>
+                            <input type="text" id="invoicePrefix" class="material-input" placeholder="e.g., TEST, DEMO, PROD">
+                        </div>
+                        <div class="form-group">
+                            <label for="invoiceTypeId">InvoiceTypeID (42 = Utility):</label>
+                            <input type="number" id="invoiceTypeId" class="material-input" value="42" placeholder="42">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="invoiceFormatGuid">InvoiceFormatGuid (default):</label>
+                        <input type="text" id="invoiceFormatGuid" class="material-input" 
+                               value="5DBA6AE2-D8EE-419C-B9F2-380C939ACD0F" 
+                               placeholder="Format GUID">
+                    </div>
+                </div>
+
+                <div class="material-card action-buttons">
+                    <button id="resetConfigBtn" class="material-button secondary">
+                        <span class="material-icons">refresh</span>
+                        Reset to Defaults
+                    </button>
+                    <button id="configNextBtn" class="material-button primary">
+                        Next
+                        <span class="material-icons">arrow_forward</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Invoice Details Tab -->
+            <div class="tab-content" id="detailsTab">
+                <div class="material-card">
+                    <h2>
+                        <span class="material-icons">info</span>
+                        Invoice Details
+                    </h2>
+                    
+                    <div class="form-group">
+                        <label for="numInvoices">Number of Invoices:</label>
+                        <input type="number" id="numInvoices" class="material-input" value="10" min="1">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="invoiceDate">Invoice Date:</label>
+                        <input type="date" id="invoiceDate" class="material-input">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="dueDate">Due Date:</label>
+                        <input type="date" id="dueDate" class="material-input">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="minAmount">Minimum Amount:</label>
+                        <input type="number" id="minAmount" class="material-input" value="1000.00" step="0.01" min="0">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="maxAmount">Maximum Amount:</label>
+                        <input type="number" id="maxAmount" class="material-input" value="1000.00" step="0.01" min="0">
+                    </div>
+
+                    <div class="info-note">
+                        <span class="material-icons">info</span>
+                        Random amounts between the range will be used for each invoice
+                    </div>
+                </div>
+
+                <div class="material-card">
+                    <h2>
+                        <span class="material-icons">description</span>
+                        Invoice Header Fields (Optional)
+                    </h2>
+                    
+                    <div class="add-field-section">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="headerFieldSelect">Field:</label>
+                                <select id="headerFieldSelect" class="material-select">
+                                    <option value="">Select field...</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="headerFieldValue">Value:</label>
+                                <div class="input-with-action">
+                                    <input type="text" id="headerFieldValue" class="material-input" placeholder="Enter value...">
+                                    <button id="headerDateBtn" class="material-button secondary small" style="display: none;">
+                                        <span class="material-icons">calendar_today</span>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <button id="addHeaderFieldBtn" class="material-button secondary">Add Field</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="fields-display" id="headerFieldsDisplay">
+                        <div class="no-fields">No invoice header fields added</div>
+                    </div>
+                </div>
+
+                <div class="material-card">
+                    <h2>
+                        <span class="material-icons">person</span>
+                        Customer Record Fields (Optional)
+                    </h2>
+                    
+                    <div class="info-note">
+                        <span class="material-icons">info</span>
+                        Customer fields added here will apply to ALL generated invoices unless you individually modify specific invoices later on the Invoices tab.
+                    </div>
+                    
+                    <div class="add-field-section">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="customerFieldSelect">Field:</label>
+                                <select id="customerFieldSelect" class="material-select">
+                                    <option value="">Select field...</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="customerFieldValue">Value:</label>
+                                <input type="text" id="customerFieldValue" class="material-input" placeholder="Enter value...">
+                            </div>
+                            <div class="form-group">
+                                <button id="addCustomerFieldBtn" class="material-button secondary">Add Field</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="fields-display" id="customerFieldsDisplay">
+                        <div class="no-fields">No customer fields added</div>
+                    </div>
+                </div>
+
+                <!-- Navigation -->
+                <div class="material-card action-buttons">
+                    <button type="button" id="detailsPrevBtn" class="material-button secondary">
+                        <span class="material-icons">arrow_back</span> Configuration
+                    </button>
+                    <button type="button" id="detailsNextBtn" class="material-button primary">
+                        Invoices <span class="material-icons">arrow_forward</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Preview/Invoices Tab -->
+            <div id="previewTab" class="tab-content">
+                <div class="material-card">
+                    <h2><span class="material-icons">receipt_long</span> Invoice Preview</h2>
+                    <p>Review and modify individual invoices before generating the final BIF file.</p>
+                </div>
+
+                <!-- Generation Controls -->
+                <div class="material-card">
+                    <h3>Invoice Generation</h3>
+                    <div class="generation-controls">
+                        <div class="generation-button-section">
+                            <button type="button" id="generatePreviewBtn" class="material-button primary generate-invoices-btn large">
+                                <span class="material-icons">add_circle</span> Create Test Data
+                            </button>
+                            <p class="button-description">Create test invoices with fake customer data using your configured settings.</p>
+                        </div>
+                        
+                        <div class="generation-status" id="previewGenerationStatus">
+                            <div class="no-data">
+                                <span class="material-icons">info</span>
+                                Click "Create Test Data" above to create test invoices with your configured settings.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Combined Invoice List and Details -->
+                <div class="material-card" id="invoiceTableCard" style="display: none;">
+                    <h3>Invoice List & Details</h3>
+                    <div class="table-container">
+                        <table id="invoiceTable" class="invoice-table">
+                            <thead>
+                                <tr>
+                                    <th>Invoice #</th>
+                                    <th>Account #</th>
+                                    <th>Customer</th>
+                                    <th>Amount</th>
+                                    <th>Due Date</th>
+                                </tr>
+                            </thead>
+                            <tbody id="invoiceTableBody">
+                                <tr>
+                                    <td colspan="5" class="no-data">No invoices generated</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Invoice Table Pagination -->
+                    <div class="invoice-pagination" id="invoicePaginationControls">
+                        <button id="invoicePrevPage" class="material-button secondary small">
+                            <span class="material-icons">chevron_left</span>
+                            Previous
+                        </button>
+                        <span id="invoicePaginationInfo" class="pagination-info">No invoices</span>
+                        <button id="invoiceNextPage" class="material-button secondary small">
+                            Next
+                            <span class="material-icons">chevron_right</span>
+                        </button>
+                    </div>
+
+                    <!-- Invoice Navigation -->
+                    <div class="invoice-navigation-header" id="invoiceNavigationHeader" style="display: none;">
+                        <button id="prevInvoiceBtn" class="material-button secondary small">
+                            <span class="material-icons">navigate_before</span>
+                        </button>
+                        <span id="invoicePosition" class="invoice-position">1 of 1</span>
+                        <button id="nextInvoiceBtn" class="material-button secondary small">
+                            <span class="material-icons">navigate_next</span>
+                        </button>
+                    </div>
+                    
+                    <h4>
+                        <span class="material-icons">search</span>
+                        Invoice Details
+                    </h4>
+                    
+                    <div class="invoice-details" id="invoiceDetails">
+                        <div class="no-data">Select an invoice to view details</div>
+                    </div>
+
+                    <div class="invoice-edit-section" id="invoiceEditSection" style="display: none;">
+                        <h4>
+                            <span class="material-icons">edit</span>
+                            Edit Invoice Details
+                        </h4>
+                        
+                        <!-- Unsaved changes indicator -->
+                        <div class="unsaved-changes-indicator" id="unsavedChangesIndicator" style="display: none;">
+                            <span class="material-icons">warning</span>
+                            You have unsaved changes to this invoice
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="editInvoiceNumber">Invoice Number:</label>
+                                <input type="text" id="editInvoiceNumber" class="material-input">
+                            </div>
+                            <div class="form-group">
+                                <label for="editAccountNumber">Account Number:</label>
+                                <input type="text" id="editAccountNumber" class="material-input">
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="editInvoiceDate">Invoice Date:</label>
+                                <input type="date" id="editInvoiceDate" class="material-input">
+                            </div>
+                            <div class="form-group">
+                                <label for="editDueDate">Due Date:</label>
+                                <input type="date" id="editDueDate" class="material-input">
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="editAmount">Amount:</label>
+                                <input type="number" id="editAmount" class="material-input" step="0.01" min="0">
+                            </div>
+                            <div class="form-group">
+                                <label for="editCustomerName">Customer Name:</label>
+                                <input type="text" id="editCustomerName" class="material-input">
+                            </div>
+                        </div>
+
+                        <!-- Expandable Customer Record Fields -->
+                        <button type="button" class="customer-record-toggle" id="customerRecordToggle">
+                            <span class="material-icons">expand_more</span>
+                            Show more customer record fields
+                        </button>
+                        
+                        <div class="customer-record-expandable" id="customerRecordExpandable">
+                            <div class="custom-fields-edit" id="customFieldsEdit">
+                                <!-- Custom fields will be populated here -->
+                            </div>
+                        </div>
+
+                        <!-- Invoice Header Fields Management -->
+                        <button type="button" class="invoice-header-toggle" id="invoiceHeaderToggle">
+                            <span class="material-icons">expand_more</span>
+                            Show more invoice header fields
+                        </button>
+                        
+                        <div class="invoice-header-expandable" id="invoiceHeaderExpandable">
+                            <div class="invoice-header-fields-section">
+                                <p style="font-size: 12px; color: var(--text-secondary); margin-bottom: var(--spacing-md);">
+                                    Add or modify invoice header fields that apply only to this specific invoice.
+                                </p>
+                                
+                                <div class="add-field-section">
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <label for="individualHeaderFieldSelect">Field:</label>
+                                            <select id="individualHeaderFieldSelect" class="material-select">
+                                                <option value="">Select field...</option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="individualHeaderFieldValue">Value:</label>
+                                            <div class="input-with-action">
+                                                <input type="text" id="individualHeaderFieldValue" class="material-input" placeholder="Enter value...">
+                                                <button id="individualHeaderDateBtn" class="material-button secondary small" type="button" style="display: none;">
+                                                    <span class="material-icons">calendar_today</span>
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <div class="form-group">
+                                            <button id="addIndividualHeaderFieldBtn" class="material-button secondary">Add Field</button>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="individual-header-fields-display" id="individualHeaderFieldsDisplay">
+                                    <!-- Individual header fields will be populated here -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="invoice-edit-actions">
+                            <button id="applyInvoiceChangesBtn" class="material-button primary" disabled>
+                                <span class="material-icons">save</span>
+                                Apply Changes
+                            </button>
+                            <button id="resetInvoiceChangesBtn" class="material-button secondary">
+                                <span class="material-icons">undo</span>
+                                Reset to Default
+                            </button>
+                        </div>
+                        
+                        <!-- Changes saved confirmation -->
+                        <div class="changes-saved-indicator" id="changesSavedIndicator" style="display: none;">
+                            <span class="material-icons">check_circle</span>
+                            Changes saved for this invoice
+                        </div>
+                    </div>
+
+                    <div class="raw-data-section">
+                        <h4>Raw BIF Data:</h4>
+                        <div class="code-display" id="rawInvoiceData"></div>
+                    </div>
+
+                    <div class="invoice-actions" id="invoiceActions" style="display: none; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--outline-color);">
+                        <button id="uploadSingleInvoiceBtn" class="material-button primary">
+                            <span class="material-icons">cloud_upload</span>
+                            Upload This Invoice
+                        </button>
+                        <p style="font-size: 12px; color: var(--text-secondary); margin-top: 8px;">
+                            Upload this individual invoice directly to InvoiceCloud
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Navigation -->
+                <div class="material-card action-buttons">
+                    <button type="button" id="previewPrevBtn" class="material-button secondary">
+                        <span class="material-icons">arrow_back</span> Details
+                    </button>
+                    <button type="button" id="previewNextBtn" class="material-button primary">
+                        Generate <span class="material-icons">arrow_forward</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Generate Tab -->
+            <div class="tab-content" id="generateTab">
+                <div class="material-card generate-card">
+                    <div class="generate-content">
+                        <div class="generate-icon">
+                            <span class="material-icons">bolt</span>
+                        </div>
+                        <h2>Generate Invoice File</h2>
+                        <p id="generateDescription">Click the button below to generate and automatically download your BIF file.</p>
+                        
+                        <div class="generate-actions">
+                            <button id="generateBtn" class="material-button primary large">
+                                <span class="material-icons">bolt</span>
+                                Generate & Download File
+                            </button>
+                        </div>
+
+                        <div id="fileStatus" class="file-status" style="display: none;">
+                            <div class="status-content">
+                                <span class="material-icons">check_circle</span>
+                                <div class="status-text">
+                                    <h3>File Generated Successfully!</h3>
+                                    <p id="fileStatusText"></p>
+                                </div>
+                            </div>
+                            <div class="file-actions">
+                                <button id="openFileBtn" class="material-button secondary">
+                                    <span class="material-icons">description</span>
+                                    Open File
+                                </button>
+                                <button id="openLocationBtn" class="material-button secondary">
+                                    <span class="material-icons">folder_open</span>
+                                    Open Location
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="material-card" id="filePreviewCard" style="display: none;">
+                    <h2>
+                        <span class="material-icons">visibility</span>
+                        File Preview
+                    </h2>
+                    
+                    <div class="file-info" id="fileInfo">
+                        <!-- File info will be populated by JavaScript -->
+                    </div>
+
+                    <div class="raw-data-section">
+                        <h3>Complete BIF File Content:</h3>
+                        <div class="code-display" id="rawBifData" style="max-height: 400px; overflow-y: auto;"></div>
+                        <p style="font-size: 12px; color: var(--text-secondary); margin-top: 8px;">
+                            Full content of the generated BIF file. You can copy this data if needed.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="material-card action-buttons">
+                    <button id="generatePrevBtn" class="material-button secondary">
+                        <span class="material-icons">arrow_back</span>
+                        Previous
+                    </button>
+                    <button id="generateNextBtn" class="material-button primary">
+                        Next
+                        <span class="material-icons">arrow_forward</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Upload Tab -->
+            <div class="tab-content" id="uploadTab">
+                <div class="material-card">
+                    <h2>
+                        <span class="material-icons">cloud_upload</span>
+                        Upload to InvoiceCloud
+                    </h2>
+                    <p>Review your file details before uploading to InvoiceCloud.</p>
+                </div>
+
+                <div class="material-card">
+                    <h3>
+                        <span class="material-icons">description</span>
+                        File Overview
+                    </h3>
+                    
+                    <div id="uploadFileDetails" class="upload-details">
+                        <div class="no-data">No file available for upload. Please generate a file first.</div>
+                    </div>
+                </div>
+
+                <div class="material-card upload-actions">
+                    <div id="uploadApiStatus" class="api-status">
+                        <span class="material-icons">warning</span>
+                        API Key required for upload
+                    </div>
+                    
+                    <button id="uploadBtn" class="material-button primary large" disabled>
+                        <span class="material-icons">cloud_upload</span>
+                        Upload to InvoiceCloud
+                    </button>
+                </div>
+
+                <div class="material-card action-buttons">
+                    <button id="uploadPrevBtn" class="material-button secondary">
+                        <span class="material-icons">arrow_back</span>
+                        Previous
+                    </button>
+                </div>
+            </div>
+        </main>
+
+        <!-- Loading overlay -->
+        <div id="loadingOverlay" class="loading-overlay" style="display: none;">
+            <div class="loading-content">
+                <div class="loading-spinner"></div>
+                <p id="loadingText">Processing...</p>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="js/popup.js"></script>
+</body>
+</html> 

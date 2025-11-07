@@ -1,0 +1,1367 @@
+/* Popup-specific styles for Chrome Extension */
+
+/* Body and HTML sizing - Use proper Chrome extension popup dimensions */
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 800px; /* Increased from 780px to accommodate tabs */
+    height: 600px; /* Use Chrome extension popup height limit */
+    max-width: 800px; /* Increased from 780px */
+    max-height: 600px; /* Use Chrome extension popup height limit */
+    overflow: hidden; /* Prevent any scroll on html/body level */
+}
+
+/* Extension Container - Main scrolling container */
+.extension-container {
+    width: 800px; /* Increased from 780px to accommodate tabs */
+    height: 600px; /* Use Chrome extension popup height limit */
+    max-width: 800px; /* Increased from 780px */
+    max-height: 600px; /* Use Chrome extension popup height limit */
+    background-color: var(--background-color);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden; /* Let child elements handle their own overflow */
+    font-family: var(--font-family);
+    box-sizing: border-box;
+}
+
+/* Sticky Header Section - Fixed height, no scroll */
+.sticky-header-section {
+    position: relative; /* Changed from fixed to relative */
+    top: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    z-index: 100;
+    background-color: var(--background-color);
+    flex-shrink: 0; /* Don't shrink this section */
+}
+
+/* Header Styles - Make sticky */
+.app-header {
+    background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+    color: var(--text-on-primary);
+    padding: var(--spacing-md) var(--spacing-lg);
+    z-index: 100;
+}
+
+.header-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-md);
+}
+
+.logo-section {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    flex: 1;
+    min-width: 0;
+}
+
+.header-logo {
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-sm);
+    padding: 0px;
+}
+
+.header-text {
+    min-width: 0;
+}
+
+.header-text h1 {
+    font-size: 20px;
+    font-weight: var(--font-weight-bold);
+    margin: 0;
+    color: var(--text-on-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.header-text p {
+    font-size: 12px;
+    margin: 0;
+    color: rgba(255, 255, 255, 0.8);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.status-indicator {
+    flex-shrink: 0;
+    background-color: rgba(255, 255, 255, 0.15);
+    color: var(--text-on-primary);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    font-size: 11px;
+    padding: var(--spacing-xs) var(--spacing-sm);
+    border-radius: var(--radius-xl);
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    white-space: nowrap;
+}
+
+.status-indicator .material-icons {
+    font-size: 14px;
+}
+
+/* Tab Navigation - Make sticky and reduce height */
+.tab-navigation {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    background-color: var(--surface-color);
+    border-bottom: 1px solid var(--outline-color);
+    padding: 0 var(--spacing-md);
+    z-index: 99;
+    min-height: 40px; /* Reduced height */
+}
+
+.tab-button {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm); /* Increased gap for better spacing */
+    padding: 8px var(--spacing-md); /* Better padding */
+    background: none;
+    border: none;
+    border-bottom: 3px solid transparent;
+    color: var(--text-secondary);
+    font-size: 13px; /* Slightly larger text */
+    font-weight: var(--font-weight-medium);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    white-space: nowrap;
+    position: relative;
+    height: 40px; /* Fixed height */
+    box-sizing: border-box;
+}
+
+.tab-button .material-icons {
+    font-size: 18px; /* Slightly larger icons */
+}
+
+.tab-button:hover {
+    background-color: var(--surface-variant);
+    color: var(--text-primary);
+}
+
+.tab-button.active {
+    color: var(--primary-color);
+    border-bottom-color: var(--primary-color);
+    background-color: rgba(25, 118, 210, 0.08);
+}
+
+/* Remove tab number related styles */
+.tab-number {
+    display: none;
+}
+
+/* Tab Content Container - This is the main scrollable area */
+.tab-content-container {
+    flex: 1; /* Take remaining space */
+    overflow-y: auto; /* This container handles all scrolling */
+    overflow-x: hidden;
+    padding: var(--spacing-md) var(--spacing-md) 0 var(--spacing-md); /* No bottom padding for flush sticky buttons */
+    box-sizing: border-box;
+}
+
+.tab-content {
+    display: none;
+    flex-direction: column;
+    gap: var(--spacing-md);
+    animation: fadeIn 0.2s ease-in-out;
+    min-height: fit-content; /* Allow content to determine height */
+}
+
+.tab-content.active {
+    display: flex;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Material Card Overrides for Popup */
+.material-card {
+    padding: var(--spacing-md);
+    margin: 0;
+}
+
+.material-card:last-child {
+    margin-bottom: 0;
+}
+
+/* Action Buttons - Sticky at bottom and compact */
+.action-buttons {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-sm);
+    margin-top: var(--spacing-md);
+    margin-bottom: 0;
+    padding: var(--spacing-xs) var(--spacing-md);
+    border-top: 1px solid var(--outline-color);
+    position: sticky;
+    bottom: 0;
+    z-index: 98;
+    background-color: var(--background-color);
+    box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.action-buttons .material-button {
+    flex-shrink: 0;
+    padding: var(--spacing-xs) var(--spacing-sm);
+    min-height: 32px;
+    font-size: 13px;
+}
+
+/* Add Field Section */
+.add-field-section {
+    margin-bottom: var(--spacing-md);
+    padding-bottom: var(--spacing-md);
+    border-bottom: 1px solid var(--outline-color);
+}
+
+/* CRM Integration */
+.crm-integration {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    margin-top: var(--spacing-sm);
+    padding: var(--spacing-xs) var(--spacing-sm);
+    background-color: var(--surface-variant);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--outline-color);
+}
+
+.crm-integration .material-button {
+    padding: var(--spacing-xs) var(--spacing-sm);
+    min-height: 32px;
+    font-size: 13px;
+    flex-shrink: 0;
+}
+
+.crm-integration .help-text {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    font-size: 11px;
+    color: var(--text-secondary);
+    margin-top: 0;
+    line-height: 1.3;
+    flex: 1;
+}
+
+/* General help text (for other uses) */
+.help-text {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--spacing-xs);
+    font-size: 11px;
+    color: var(--text-secondary);
+    margin-top: var(--spacing-xs);
+    line-height: 1.3;
+}
+
+.help-text .material-icons {
+    font-size: 14px;
+    margin-top: -1px;
+    color: var(--primary-color);
+}
+
+/* Biller Selection Enhancement */
+.biller-selector {
+    position: relative;
+}
+
+.biller-dropdown {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background-color: var(--surface-color);
+    border: 1px solid var(--outline-color);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-lg);
+    z-index: 1000;
+    max-height: 200px;
+    overflow-y: auto;
+    display: none;
+}
+
+.biller-option {
+    padding: var(--spacing-sm) var(--spacing-md);
+    border-bottom: 1px solid var(--outline-variant);
+    cursor: pointer;
+    transition: background-color var(--transition-fast);
+}
+
+.biller-option:hover {
+    background-color: var(--surface-variant);
+}
+
+.biller-option:last-child {
+    border-bottom: none;
+}
+
+.biller-name {
+    font-weight: var(--font-weight-medium);
+    color: var(--text-primary);
+}
+
+.biller-details {
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin-top: 2px;
+}
+
+.api-key-status {
+    font-size: 11px;
+    color: var(--success-dark);
+    font-weight: var(--font-weight-medium);
+}
+
+/* Generate Tab Specific Styles */
+.generate-card {
+    text-align: center;
+    padding: var(--spacing-xl);
+}
+
+.generate-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-lg);
+}
+
+.generate-icon {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, var(--primary-color), var(--primary-light));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: var(--spacing-md);
+}
+
+.generate-icon .material-icons {
+    font-size: 40px;
+    color: var(--text-on-primary);
+}
+
+.generate-content h2 {
+    margin: 0;
+    font-size: 24px;
+    color: var(--text-primary);
+    font-weight: var(--font-weight-bold);
+}
+
+.generate-content p {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 16px;
+    max-width: 400px;
+}
+
+.generate-actions {
+    display: flex;
+    gap: var(--spacing-md);
+    justify-content: center;
+}
+
+/* File Status */
+.file-status {
+    background-color: var(--success-color)10;
+    border: 1px solid var(--success-color)30;
+    border-radius: var(--radius-lg);
+    padding: var(--spacing-lg);
+    margin-top: var(--spacing-lg);
+}
+
+.status-content {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-md);
+}
+
+.status-content .material-icons {
+    font-size: 32px;
+    color: var(--success-color);
+}
+
+.status-text h3 {
+    margin: 0 0 var(--spacing-xs) 0;
+    color: var(--success-dark);
+    font-size: 18px;
+}
+
+.status-text p {
+    margin: 0;
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+.file-actions {
+    display: flex;
+    gap: var(--spacing-sm);
+    justify-content: center;
+}
+
+/* Upload Tab Specific Styles */
+.upload-details {
+    padding: var(--spacing-md);
+    background-color: var(--surface-variant);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--outline-color);
+}
+
+.upload-actions {
+    text-align: center;
+    padding: var(--spacing-lg);
+}
+
+.api-status {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-md);
+    background-color: var(--warning-color)15;
+    border: 1px solid var(--warning-color)40;
+    border-radius: var(--radius-md);
+    color: var(--warning-dark);
+    font-weight: var(--font-weight-medium);
+    margin-bottom: var(--spacing-lg);
+    font-size: 14px;
+}
+
+.api-status .material-icons {
+    font-size: 18px;
+}
+
+.api-status.success {
+    background-color: var(--success-color)15;
+    border-color: var(--success-color)40;
+    color: var(--success-dark);
+}
+
+/* Invoice Table Container - Specific internal scrolling for tables */
+.invoice-table-container {
+    max-height: 400px; /* Reduced by 100px from 500px */
+    overflow-y: auto;
+    overflow-x: hidden; /* Prevent horizontal scroll within tables */
+    border: 1px solid var(--outline-color);
+    border-radius: var(--radius-md);
+    margin-bottom: var(--spacing-md);
+    flex-shrink: 0; /* Don't shrink table containers */
+}
+
+.invoice-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.invoice-table th,
+.invoice-table td {
+    padding: var(--spacing-sm);
+    text-align: left;
+    border-bottom: 1px solid var(--outline-variant);
+}
+
+.invoice-table th {
+    background-color: var(--surface-variant);
+    font-weight: var(--font-weight-medium);
+    color: var(--text-primary);
+    position: sticky;
+    top: 0;
+    z-index: 1;
+}
+
+.invoice-table tbody tr {
+    cursor: pointer;
+    transition: background-color var(--transition-fast);
+}
+
+.invoice-table tbody tr:hover {
+    background-color: var(--surface-variant);
+}
+
+.invoice-table tbody tr.selected {
+    background-color: rgba(25, 118, 210, 0.12);
+    border-left: 3px solid var(--primary-color);
+}
+
+.invoice-table tbody tr.selected:hover {
+    background-color: rgba(25, 118, 210, 0.15);
+}
+
+.invoice-table tbody tr.modified-invoice {
+    background-color: rgba(255, 152, 0, 0.05);
+    border-left: 3px solid #ff9800;
+}
+
+.invoice-table tbody tr.modified-invoice:hover {
+    background-color: rgba(255, 152, 0, 0.1);
+}
+
+.invoice-table tbody tr.modified-invoice.selected {
+    background-color: rgba(255, 152, 0, 0.15);
+    border-left-color: #ff9800;
+}
+
+.invoice-table tbody tr.modified-invoice.selected:hover {
+    background-color: rgba(255, 152, 0, 0.2);
+}
+
+.invoice-table .no-data {
+    text-align: center;
+    color: var(--text-secondary);
+    font-style: italic;
+    padding: var(--spacing-lg);
+}
+
+/* Invoice Navigation */
+.invoice-navigation {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--spacing-sm);
+    background-color: var(--surface-variant);
+    border-radius: var(--radius-md);
+}
+
+/* Invoice Details */
+.invoice-details {
+    padding: var(--spacing-md);
+    background-color: var(--surface-variant);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--outline-color);
+    margin-bottom: var(--spacing-md);
+}
+
+/* Invoice Edit Section */
+.invoice-edit-section {
+    background-color: var(--surface-color);
+    border: 1px solid var(--outline-color);
+    border-radius: var(--radius-md);
+    padding: var(--spacing-md);
+    margin-bottom: var(--spacing-md);
+}
+
+.invoice-edit-section h3 {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    color: var(--primary-color);
+    font-size: 16px;
+    font-weight: var(--font-weight-medium);
+    margin: 0 0 var(--spacing-md) 0;
+}
+
+.invoice-edit-section h3 .material-icons {
+    font-size: 18px;
+}
+
+.custom-fields-edit {
+    margin: var(--spacing-md) 0;
+}
+
+.custom-fields-edit h4 {
+    color: var(--text-primary);
+    font-size: 14px;
+    font-weight: var(--font-weight-medium);
+    margin: var(--spacing-md) 0 var(--spacing-sm) 0;
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+}
+
+.custom-fields-edit h4:first-child {
+    margin-top: 0;
+}
+
+.invoice-edit-actions {
+    display: flex;
+    gap: var(--spacing-sm);
+    margin-top: var(--spacing-md);
+    padding-top: var(--spacing-md);
+    border-top: 1px solid var(--outline-color);
+}
+
+.invoice-edit-actions .material-button {
+    flex: 1;
+}
+
+/* Modified indicator styling */
+.invoice-summary p span[style*="color: #ff9800"] {
+    font-size: 12px;
+    font-weight: var(--font-weight-medium);
+    background-color: rgba(255, 152, 0, 0.1);
+    padding: 2px 6px;
+    border-radius: var(--radius-sm);
+    margin-left: var(--spacing-xs);
+}
+
+.customer-record-edit label span[style*="color: #ff9800"] {
+    font-size: 11px;
+    font-weight: 500;
+    margin-left: 8px;
+}
+
+/* Added fields display */
+.added-fields-display {
+    margin-top: var(--spacing-md);
+}
+
+.added-field {
+    background-color: rgba(255, 152, 0, 0.05);
+    border: 1px solid rgba(255, 152, 0, 0.2);
+    border-radius: var(--radius-md);
+    padding: var(--spacing-sm);
+    margin-bottom: var(--spacing-xs);
+}
+
+.added-field .field-info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-sm);
+}
+
+.added-field .field-info strong {
+    color: var(--text-primary);
+    font-weight: var(--font-weight-medium);
+}
+
+.added-field .field-info span[style*="color: #ff9800"] {
+    font-size: 10px;
+    font-weight: var(--font-weight-medium);
+    padding: 1px 4px;
+    background-color: rgba(255, 152, 0, 0.15);
+    border-radius: var(--radius-xs);
+    border: 1px solid rgba(255, 152, 0, 0.4);
+}
+
+/* Raw Data Section */
+.raw-data-section {
+    margin-top: var(--spacing-md);
+}
+
+.raw-data-section h3 {
+    font-size: 14px;
+    font-weight: var(--font-weight-medium);
+    color: var(--text-primary);
+    margin-bottom: var(--spacing-sm);
+}
+
+/* Loading Overlay */
+.loading-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.loading-content {
+    background-color: var(--surface-color);
+    padding: var(--spacing-xl);
+    border-radius: var(--radius-lg);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-md);
+    box-shadow: var(--elevation-4);
+}
+
+.loading-content .loading-spinner {
+    width: 40px;
+    height: 40px;
+    border-width: 4px;
+}
+
+.loading-content p {
+    margin: 0;
+    font-weight: var(--font-weight-medium);
+    color: var(--text-primary);
+}
+
+/* Scrollbar Styling - Apply to main container and specific scrollable elements */
+.tab-content-container::-webkit-scrollbar,
+.invoice-table-container::-webkit-scrollbar,
+.table-container::-webkit-scrollbar,
+.enhanced-biller-dropdown::-webkit-scrollbar {
+    width: 8px; /* Reduced from 12px to be smaller but not tiny */
+    height: 8px; /* Reduced from 12px */
+}
+
+.tab-content-container::-webkit-scrollbar-track,
+.invoice-table-container::-webkit-scrollbar-track,
+.table-container::-webkit-scrollbar-track,
+.enhanced-biller-dropdown::-webkit-scrollbar-track {
+    background: var(--surface-variant);
+    border-radius: var(--radius-sm);
+}
+
+.tab-content-container::-webkit-scrollbar-thumb,
+.invoice-table-container::-webkit-scrollbar-thumb,
+.table-container::-webkit-scrollbar-thumb,
+.enhanced-biller-dropdown::-webkit-scrollbar-thumb {
+    background: var(--outline-variant);
+    border-radius: var(--radius-sm);
+}
+
+.tab-content-container::-webkit-scrollbar-thumb:hover,
+.invoice-table-container::-webkit-scrollbar-thumb:hover,
+.table-container::-webkit-scrollbar-thumb:hover,
+.enhanced-biller-dropdown::-webkit-scrollbar-thumb:hover {
+    background: var(--text-secondary);
+}
+
+/* Remove any other elements that might create scroll contexts */
+.material-card,
+.invoice-edit-section,
+.customer-record-expandable,
+.invoice-header-expandable,
+.generation-controls,
+.upload-details {
+    overflow: visible; /* Ensure these don't create their own scroll */
+}
+
+/* Focus and Accessibility */
+.material-button:focus-visible,
+.material-input:focus-visible,
+.material-select:focus-visible,
+.tab-button:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
+}
+
+/* Responsive adjustments for Chrome extension popup constraints */
+@media (max-height: 700px) {
+    /* Adjust for typical Chrome extension popup height limits */
+    .invoice-table-container,
+    .table-container {
+        max-height: 300px; /* Reduce table height on smaller popups */
+    }
+    
+    .generation-button-section {
+        padding: var(--spacing-sm); /* Reduce padding on smaller popups */
+    }
+    
+    .material-card {
+        padding: var(--spacing-sm); /* Reduce card padding */
+    }
+}
+
+@media (max-width: 600px) {
+    html, body,
+    .extension-container {
+        width: 520px; /* Use fixed width instead of viewport units, increased proportionally */
+        max-width: 520px; /* Increased proportionally from 500px */
+    }
+    
+    .header-text h1 {
+        font-size: 16px;
+    }
+    
+    .header-text p {
+        font-size: 11px;
+    }
+    
+    .tab-button {
+        padding: var(--spacing-xs) var(--spacing-sm);
+        font-size: 11px;
+    }
+    
+    .tab-button .material-icons {
+        font-size: 14px;
+    }
+    
+    .generate-icon {
+        width: 60px;
+        height: 60px;
+    }
+    
+    .generate-icon .material-icons {
+        font-size: 30px;
+    }
+    
+    .generate-content h2 {
+        font-size: 20px;
+    }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+    .material-card {
+        border-width: 2px;
+    }
+    
+    .material-button {
+        border-width: 2px;
+    }
+    
+    .material-input,
+    .material-select {
+        border-width: 3px;
+    }
+}
+
+/* Notification System */
+.notification {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 10000;
+    max-width: 400px;
+    padding: 16px;
+    border-radius: 8px;
+    box-shadow: var(--shadow-lg);
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 14px;
+    line-height: 1.4;
+    animation: slideInRight 0.3s ease-out;
+}
+
+.notification.success {
+    background-color: #d4edda;
+    border: 1px solid #c3e6cb;
+    color: #155724;
+}
+
+.notification.error {
+    background-color: #f8d7da;
+    border: 1px solid #f5c6cb;
+    color: #721c24;
+}
+
+.notification.info {
+    background-color: #d1ecf1;
+    border: 1px solid #bee5eb;
+    color: #0c5460;
+}
+
+.notification .material-icons {
+    font-size: 20px;
+    margin-top: -2px;
+    flex-shrink: 0;
+}
+
+.notification-text {
+    flex: 1;
+    white-space: pre-line;
+}
+
+.close-notification {
+    background: none;
+    border: none;
+    font-size: 18px;
+    cursor: pointer;
+    color: inherit;
+    opacity: 0.7;
+    padding: 0;
+    margin-left: 8px;
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.close-notification:hover {
+    opacity: 1;
+}
+
+@keyframes slideInRight {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+/* Enhanced Biller Dropdown Button */
+.biller-dropdown-btn {
+    padding: var(--spacing-xs);
+    min-width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-sm);
+    margin: 0;
+    margin-left: var(--spacing-xs);
+}
+
+.biller-dropdown-btn .material-icons {
+    font-size: 16px;
+}
+
+/* Enhanced Biller Dropdown - Specific scrolling for dropdown */
+.enhanced-biller-dropdown {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background-color: var(--surface-color);
+    border: 1px solid var(--outline-color);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-lg);
+    z-index: 1000;
+    max-height: 250px;
+    overflow-y: auto;
+    overflow-x: hidden; /* Prevent horizontal scroll in dropdown */
+    margin-top: var(--spacing-xs);
+}
+
+.enhanced-option {
+    border-bottom: 1px solid var(--outline-variant);
+}
+
+.enhanced-option:last-child {
+    border-bottom: none;
+}
+
+.option-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--spacing-sm) var(--spacing-md);
+    cursor: pointer;
+    transition: background-color var(--transition-fast);
+}
+
+.option-content:hover {
+    background-color: var(--surface-variant);
+}
+
+.option-text {
+    flex: 1;
+    min-width: 0;
+}
+
+.option-text strong {
+    display: block;
+    font-weight: var(--font-weight-medium);
+    color: var(--text-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.option-text small {
+    display: block;
+    font-size: 11px;
+    color: var(--text-secondary);
+    margin-top: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.delete-biller-btn {
+    background: none;
+    border: none;
+    color: var(--error-color);
+    cursor: pointer;
+    padding: var(--spacing-xs);
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    flex-shrink: 0;
+    transition: all var(--transition-fast);
+    margin-left: var(--spacing-sm);
+}
+
+.delete-biller-btn:hover {
+    background-color: var(--error-color);
+    color: var(--text-on-primary);
+    transform: scale(1.1);
+}
+
+.delete-biller-btn .material-icons {
+    font-size: 16px;
+}
+
+/* Customer Record Editing */
+.customer-record-edit {
+    margin-top: 16px;
+    padding: 16px;
+    border: 1px solid var(--outline-color);
+    border-radius: var(--radius-md);
+    background-color: var(--surface-light);
+}
+
+.customer-record-edit h4 {
+    margin-top: 0;
+    margin-bottom: 16px;
+    color: var(--text-primary);
+    font-weight: 500;
+}
+
+.customer-record-edit .form-group {
+    margin-bottom: 12px;
+}
+
+.customer-record-edit .form-group label {
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin-bottom: 4px;
+}
+
+.customer-record-edit .material-input,
+.customer-record-edit .material-select {
+    font-size: 13px;
+    padding: 8px 12px;
+}
+
+/* Generation controls */
+.generation-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.generation-status .no-data {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 16px;
+    background-color: #f5f5f5;
+    border-radius: 8px;
+    color: #666;
+}
+
+.generation-status .success-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 16px;
+    background-color: #e8f5e8;
+    border-radius: 8px;
+    color: #2e7d32;
+    font-weight: 500;
+}
+
+.generation-status .error-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 16px;
+    background-color: #ffebee;
+    border-radius: 8px;
+    color: #c62828;
+    font-weight: 500;
+}
+
+.generation-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.invoice-position {
+    font-weight: 500;
+    color: var(--text-primary);
+    min-width: 80px;
+    text-align: center;
+}
+
+/* Table container improvements */
+.table-container {
+    max-height: 400px;
+    overflow-y: auto;
+    overflow-x: hidden; /* Prevent horizontal scroll within tables */
+    border: 1px solid var(--outline-color);
+    border-radius: 8px;
+    margin-bottom: 16px;
+    flex-shrink: 0; /* Don't shrink table containers */
+}
+
+/* Generate Invoices button styling */
+.generate-invoices-btn {
+    background-color: #4caf50 !important;
+    border-color: #4caf50 !important;
+}
+
+.generate-invoices-btn:hover {
+    background-color: #45a049 !important;
+    border-color: #45a049 !important;
+}
+
+/* Large button variant */
+.material-button.large {
+    padding: var(--spacing-md) var(--spacing-lg);
+    font-size: 16px;
+    font-weight: var(--font-weight-medium);
+    min-height: 48px;
+}
+
+.material-button.large .material-icons {
+    font-size: 20px;
+}
+
+/* Invoice navigation header */
+.invoice-navigation-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--spacing-sm);
+    background-color: var(--surface-variant);
+    border-radius: var(--radius-md);
+    margin-bottom: var(--spacing-md);
+    border: 1px solid var(--outline-color);
+}
+
+.invoice-navigation-header .invoice-position {
+    font-weight: 500;
+    color: var(--text-primary);
+    min-width: 80px;
+    text-align: center;
+}
+
+/* Invoice table pagination */
+.invoice-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-md);
+    padding: var(--spacing-md);
+    background-color: var(--surface-variant);
+    border-radius: var(--radius-md);
+    margin-bottom: var(--spacing-md);
+    border: 1px solid var(--outline-color);
+}
+
+.invoice-pagination .pagination-info {
+    font-weight: 500;
+    color: var(--text-primary);
+    min-width: 200px;
+    text-align: center;
+    font-size: 14px;
+}
+
+.invoice-pagination button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* Generation button section */
+.generation-button-section {
+    text-align: center;
+    padding: var(--spacing-md);
+    background-color: var(--surface-variant);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--outline-color);
+    margin-bottom: var(--spacing-md);
+}
+
+.generation-button-section .button-description {
+    margin: var(--spacing-sm) 0 0 0;
+    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 1.4;
+}
+
+/* Expandable Customer Record Fields */
+.customer-record-toggle {
+    background: none;
+    border: none;
+    color: var(--primary-color);
+    font-size: 14px;
+    font-weight: var(--font-weight-medium);
+    cursor: pointer;
+    padding: var(--spacing-sm) 0;
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    transition: all var(--transition-fast);
+    width: 100%;
+    justify-content: flex-start;
+    margin-top: var(--spacing-sm);
+}
+
+.customer-record-toggle:hover {
+    color: var(--primary-dark);
+}
+
+.customer-record-toggle .material-icons {
+    font-size: 18px;
+    transition: transform var(--transition-fast);
+}
+
+.customer-record-toggle.expanded .material-icons {
+    transform: rotate(180deg);
+}
+
+.customer-record-expandable {
+    overflow: hidden;
+    transition: max-height 0.3s ease-out;
+    max-height: 0;
+}
+
+.customer-record-expandable.expanded {
+    max-height: 800px; /* Generous max height for expansion */
+}
+
+/* Unsaved changes indicator */
+.invoice-edit-section.has-unsaved-changes {
+    border-left: 4px solid #ff9800;
+    background-color: rgba(255, 152, 0, 0.02);
+}
+
+.unsaved-changes-indicator {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    color: #ff9800;
+    font-size: 12px;
+    font-weight: var(--font-weight-medium);
+    margin-bottom: var(--spacing-sm);
+    padding: var(--spacing-xs) var(--spacing-sm);
+    background-color: rgba(255, 152, 0, 0.1);
+    border-radius: var(--radius-sm);
+    border: 1px solid rgba(255, 152, 0, 0.3);
+}
+
+.unsaved-changes-indicator .material-icons {
+    font-size: 16px;
+}
+
+.invoice-edit-actions .material-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    background-color: var(--surface-variant);
+    color: var(--text-disabled);
+}
+
+.changes-saved-indicator {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    color: #4caf50;
+    font-size: 12px;
+    font-weight: var(--font-weight-medium);
+    margin-top: var(--spacing-xs);
+    padding: var(--spacing-xs) var(--spacing-sm);
+    background-color: rgba(76, 175, 80, 0.1);
+    border-radius: var(--radius-sm);
+    border: 1px solid rgba(76, 175, 80, 0.3);
+}
+
+.changes-saved-indicator .material-icons {
+    font-size: 16px;
+}
+
+/* Individual Invoice Header Fields Section */
+.invoice-header-fields-section {
+    margin: var(--spacing-md) 0;
+    padding: var(--spacing-md);
+    border: 1px solid var(--outline-color);
+    border-radius: var(--radius-md);
+    background-color: var(--surface-variant);
+}
+
+.invoice-header-fields-section h5 {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    color: var(--primary-color);
+    font-size: 14px;
+    font-weight: var(--font-weight-medium);
+    margin: 0 0 var(--spacing-xs) 0;
+}
+
+.invoice-header-fields-section h5 .material-icons {
+    font-size: 16px;
+}
+
+.individual-header-fields-display {
+    margin-top: var(--spacing-md);
+}
+
+.individual-header-fields-display .no-fields {
+    color: var(--text-secondary);
+    font-style: italic;
+    font-size: 12px;
+    padding: var(--spacing-sm) 0;
+}
+
+/* Highlighted add button state */
+#addIndividualHeaderFieldBtn {
+    transition: all 0.3s ease;
+}
+
+#addIndividualHeaderFieldBtn.highlighted {
+    box-shadow: 0 2px 8px rgba(76, 175, 80, 0.3);
+    animation: pulse-highlight 2s infinite;
+}
+
+@keyframes pulse-highlight {
+    0% { transform: scale(1.05); }
+    50% { transform: scale(1.08); }
+    100% { transform: scale(1.05); }
+}
+
+/* Invoice Header Fields Toggle */
+.invoice-header-toggle {
+    background: none;
+    border: none;
+    color: var(--primary-color);
+    font-size: 14px;
+    font-weight: var(--font-weight-medium);
+    cursor: pointer;
+    padding: var(--spacing-sm) 0;
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    transition: all var(--transition-fast);
+    width: 100%;
+    justify-content: flex-start;
+    margin-top: var(--spacing-sm);
+}
+
+.invoice-header-toggle:hover {
+    color: var(--primary-dark);
+}
+
+.invoice-header-toggle .material-icons {
+    font-size: 18px;
+    transition: transform var(--transition-fast);
+}
+
+.invoice-header-toggle.expanded .material-icons {
+    transform: rotate(180deg);
+}
+
+.invoice-header-expandable {
+    overflow: hidden;
+    transition: max-height 0.3s ease-out;
+    max-height: 0;
+}
+
+.invoice-header-expandable.expanded {
+    max-height: 800px; /* Generous max height for expansion */
+} 
